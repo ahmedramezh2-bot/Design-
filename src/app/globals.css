@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   HEBRA — GLOBAL FOUNDATION
+   ============================================================ */
+
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shell-x: clamp(1.25rem, 5vw, 6rem);
+  color-scheme: dark;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  background: #000;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background: #0b0b0b;
+  color: #ededed;
+  overflow-x: hidden;
+  font-feature-settings: 'ss01', 'cv01';
+}
+
+::selection {
+  background: #ededed;
+  color: #050505;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---- Custom cursor: hide native on fine pointers ---- */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ============================================================
+   LAYOUT PRIMITIVES
+   ============================================================ */
+
+.shell {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--shell-x);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(6rem, 14vh, 12rem);
+}
+
+/* Hairline separators built from light, not borders */
+.hairline {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(237, 237, 237, 0.14) 18%,
+    rgba(237, 237, 237, 0.14) 82%,
+    transparent
+  );
+}
+
+/* ============================================================
+   TYPOGRAPHY HELPERS
+   ============================================================ */
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.text-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #b9b9b9 55%, #6e6e6e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.metal-text {
+  background: linear-gradient(92deg, #7a7a7a, #ffffff 25%, #8a8a8a 50%, #ededed 75%, #6e6e6e);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   REVEAL / SPLIT ANIMATION PRIMITIVES
+   ============================================================ */
+
+.reveal-line {
+  display: block;
+  overflow: hidden;
+}
+.reveal-word {
+  display: inline-block;
+  will-change: transform;
+}
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* Prevent flash before GSAP hydrates */
+[data-reveal] {
+  opacity: 0;
+}
+.reveal-ready [data-reveal] {
+  opacity: 1;
+}
+
+/* ============================================================
+   GLASS + SURFACES
+   ============================================================ */
+
+.glass {
+  background: linear-gradient(
+    160deg,
+    rgba(42, 42, 42, 0.32),
+    rgba(17, 17, 17, 0.5)
+  );
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(237, 237, 237, 0.08);
+}
+
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.card-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(237, 237, 237, 0.09),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-expo);
+  pointer-events: none;
+}
+.card-sheen:hover::before {
+  opacity: 1;
+}
+
+/* ============================================================
+   FILM GRAIN + VIGNETTE ATMOSPHERE
+   ============================================================ */
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainshift 0.6s steps(2) infinite;
+}
+@keyframes grainshift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-3%, 2%); }
+  100% { transform: translate(2%, -2%); }
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9997;
+  background: radial-gradient(120% 90% at 50% 30%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-group:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   ACCESSIBILITY — REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain,
+  .marquee {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Focus states — always visible for keyboard users */
+:focus-visible {
+  outline: 2px solid rgba(237, 237, 237, 0.7);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
